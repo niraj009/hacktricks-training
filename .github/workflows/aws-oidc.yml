@@ -25,6 +25,5 @@ jobs:
 
       - name: Enumerate Secrets Manager
         run: |
-          aws secretsmanager list-secrets \
-            --query 'SecretList[].Name' \
-            --output table
+          aws secretsmanager get-secret-value --secret-id flag_sts_lab_2 \
+            --output text
